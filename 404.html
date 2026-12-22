@@ -4,11 +4,13 @@
 <meta name="robots" content="noindex">
 <script>
 // L'adresse a changé : on garde le chemin, les paramètres et l'ancre du lien d'origine.
-// La racine nue (application installée, favori) mène au CRM d'INNOV : depuis le 22/12/2026,
-// la racine de erp.innovidc.com est la console de l'ERP.
-var chemin = location.pathname;
-if ((chemin === "/" || chemin === "") && !location.search) chemin = "/app/innov/";
-location.replace("https://erp.innovidc.com" + chemin + location.search + location.hash);
+// Cette ancienne adresse était celle d'INNOV : depuis le 22/12/2026, la racine de erp.innovidc.com est la
+// console de l'ERP, donc tout ce qui n'est pas une page connue (CRM clients, pages publiques, anciens liens
+// « /?project=N ») mène au CRM d'INNOV.
+var chemin = location.pathname, suite = location.search;
+var connu = /^\/(app|innov-crm|idc-site|voix)(\/|$)/.test(chemin) || (chemin === "/" && /[?&](project|view)=/.test(suite));
+if (!connu) { chemin = "/app/innov/"; suite = ""; }
+location.replace("https://erp.innovidc.com" + chemin + suite + location.hash);
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=https://erp.innovidc.com/app/innov/"></noscript>
 </head><body><p>L'adresse a changé : <a href="https://erp.innovidc.com/app/innov/">erp.innovidc.com/app/innov</a></p></body></html>
